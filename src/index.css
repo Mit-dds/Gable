@@ -1,1 +1,105 @@
-@import "tailwindcss";
+/* ──────────────────────────────────────────────
+   Google Fonts — Figtree & Playfair Display
+   ────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────
+   Base / Reset
+   ────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f1114;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-figtree {
+  font-family: "Figtree", sans-serif;
+}
+
+.font-playfair {
+  font-family: "Playfair Display", serif;
+}
+
+
+/* ──────────────────────────────────────────────
+   Range Slider
+   ────────────────────────────────────────────── */
+
+/* Base input reset */
+.slider {
+  --value: 50;
+  height: 8px;
+  cursor: pointer;
+}
+
+/* ── WebKit (Chrome, Safari, Edge) ── */
+.slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #004CE5 0%,
+    #004CE5 calc(var(--value) * 1%),
+    #E5EDFF calc(var(--value) * 1%),
+    #E5EDFF 100%
+  );
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 22px;
+  width: 22px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 3px solid #004CE5;
+  margin-top: -7px;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(0, 76, 229, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 6px rgba(0, 76, 229, 0.2);
+}
+
+/* ── Firefox ── */
+.slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: #E5EDFF;
+}
+
+.slider::-moz-range-progress {
+  height: 8px;
+  border-radius: 9999px;
+  background: #004CE5;
+}
+
+.slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 3px solid #004CE5;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(0, 76, 229, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+  box-shadow: 0 0 0 6px rgba(0, 76, 229, 0.2);
+}
